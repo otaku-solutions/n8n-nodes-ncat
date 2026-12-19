@@ -970,6 +970,15 @@
     "language": {
      "type": "string"
     },
+    "words": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 50
+     },
+     "maxItems": 50
+    },
     "segments": {
      "type": "array",
      "maxItems": 20000,
@@ -1116,6 +1125,15 @@
     "words_per_line": {
      "type": "integer",
      "minimum": 1
+    },
+    "words": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 50
+     },
+     "maxItems": 50
     }
    },
    "required": [
@@ -1238,6 +1256,12 @@
   "schema": "{\n    \"type\": \"object\",\n    \"properties\": {\n        \"key\": KEY,\n        \"method\": {\"type\": \"string\", \"enum\": [\"GET\", \"PUT\", \"get\", \"put\"]},\n        \"expires_in\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": bucket.MAX_LINK_SECONDS},\n        \"download_name\": {\"type\": \"string\", \"maxLength\": 255},\n    },\n    \"required\": [\"key\"],\n    \"additionalProperties\": False,\n}"
  },
  {
+  "path": "/v1/storage/sign/many",
+  "method": "POST",
+  "file": "routes/v1/storage/storage.py",
+  "schema": "{\n    \"type\": \"object\",\n    \"properties\": {\n        \"keys\": {\"type\": \"array\", \"items\": KEY, \"minItems\": 1, \"maxItems\": bucket.MAX_SIGN_KEYS},\n        \"method\": {\"type\": \"string\", \"enum\": [\"GET\", \"PUT\", \"get\", \"put\"]},\n        \"expires_in\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": bucket.MAX_LINK_SECONDS},\n    },\n    \"required\": [\"keys\"],\n    \"additionalProperties\": False,\n}"
+ },
+ {
   "path": "/v1/storage/list",
   "method": "POST",
   "file": "routes/v1/storage/storage.py",
@@ -1247,13 +1271,45 @@
   "path": "/v1/storage/exists",
   "method": "POST",
   "file": "routes/v1/storage/storage.py",
-  "schema": "{\n    \"type\": \"object\", \"properties\": {\"key\": KEY}, \"required\": [\"key\"], \"additionalProperties\": False,\n}"
+  "schema": {
+   "type": "object",
+   "properties": {
+    "key": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 1024
+    }
+   },
+   "required": [
+    "key"
+   ],
+   "additionalProperties": false
+  }
  },
  {
   "path": "/v1/storage/copy",
   "method": "POST",
   "file": "routes/v1/storage/storage.py",
-  "schema": "{\n    \"type\": \"object\",\n    \"properties\": {\"source\": KEY, \"destination\": KEY},\n    \"required\": [\"source\", \"destination\"],\n    \"additionalProperties\": False,\n}"
+  "schema": {
+   "type": "object",
+   "properties": {
+    "source": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 1024
+    },
+    "destination": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 1024
+    }
+   },
+   "required": [
+    "source",
+    "destination"
+   ],
+   "additionalProperties": false
+  }
  },
  {
   "path": "/v1/storage/delete",
@@ -1265,13 +1321,43 @@
   "path": "/v1/storage/folder",
   "method": "POST",
   "file": "routes/v1/storage/storage.py",
-  "schema": "{\n    \"type\": \"object\", \"properties\": {\"prefix\": KEY}, \"required\": [\"prefix\"], \"additionalProperties\": False,\n}"
+  "schema": {
+   "type": "object",
+   "properties": {
+    "prefix": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 1024
+    }
+   },
+   "required": [
+    "prefix"
+   ],
+   "additionalProperties": false
+  }
  },
  {
   "path": "/v1/storage/upload/start",
   "method": "POST",
   "file": "routes/v1/storage/storage.py",
-  "schema": "{\n    \"type\": \"object\",\n    \"properties\": {\"key\": KEY, \"content_type\": {\"type\": \"string\", \"maxLength\": 255}},\n    \"required\": [\"key\"],\n    \"additionalProperties\": False,\n}"
+  "schema": {
+   "type": "object",
+   "properties": {
+    "key": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 1024
+    },
+    "content_type": {
+     "type": "string",
+     "maxLength": 255
+    }
+   },
+   "required": [
+    "key"
+   ],
+   "additionalProperties": false
+  }
  },
  {
   "path": "/v1/storage/upload/sign",
@@ -1289,7 +1375,26 @@
   "path": "/v1/storage/upload/abort",
   "method": "POST",
   "file": "routes/v1/storage/storage.py",
-  "schema": "{\n    \"type\": \"object\",\n    \"properties\": {\"key\": KEY, \"upload_id\": UPLOAD_ID},\n    \"required\": [\"key\", \"upload_id\"],\n    \"additionalProperties\": False,\n}"
+  "schema": {
+   "type": "object",
+   "properties": {
+    "key": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 1024
+    },
+    "upload_id": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 1024
+    }
+   },
+   "required": [
+    "key",
+    "upload_id"
+   ],
+   "additionalProperties": false
+  }
  },
  {
   "path": "/v1/toolkit/authenticate",
@@ -1555,6 +1660,15 @@
     },
     "language": {
      "type": "string"
+    },
+    "words": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 50
+     },
+     "maxItems": 50
     }
    },
    "required": [
@@ -1673,7 +1787,45 @@
   "path": "/v1/video/reframe",
   "method": "POST",
   "file": "routes/v1/video/reframe.py",
-  "schema": "{\n    \"type\": \"object\",\n    \"properties\": {\n        \"video_url\": {\"type\": \"string\", \"format\": \"uri\"},\n        \"aspect\": {\"type\": \"string\", \"enum\": list(service.ASPECTS)},\n        \"follow\": {\"type\": \"string\", \"enum\": [\"speaker\", \"largest_face\", \"center\"]},\n        \"switch_after\": {\"type\": \"number\", \"minimum\": 0, \"maximum\": 10},\n        \"min_hold\": {\"type\": \"number\", \"minimum\": 0, \"maximum\": 30},\n        \"smoothing\": {\"type\": \"number\", \"minimum\": 0, \"maximum\": 10},\n        \"output_width\": {\"type\": \"integer\", \"minimum\": 144, \"maximum\": 4320},\n        \"path\": {\n            \"type\": \"array\",\n            \"minItems\": 1,\n            \"items\": {\n                \"type\": \"object\",\n                \"properties\": {\"time\": {\"type\": \"number\", \"minimum\": 0}, \"x\": {\"type\": \"number\", \"minimum\": 0}},\n                \"required\": [\"time\", \"x\"],\n                \"additionalProperties\": False,\n            },\n        },\n        \"webhook_url\": {\"type\": \"string\", \"format\": \"uri\"},\n        \"id\": {\"type\": \"string\"},\n    },\n    \"required\": [\"video_url\"],\n    \"additionalProperties\": False,\n}"
+  "schema": "{\n    \"type\": \"object\",\n    \"properties\": {\n        \"video_url\": {\"type\": \"string\", \"format\": \"uri\"},\n        \"aspect\": {\"type\": \"string\", \"enum\": list(service.ASPECTS)},\n        \"follow\": {\"type\": \"string\", \"enum\": [\"speaker\", \"largest_face\", \"center\"]},\n        \"switch_after\": {\"type\": \"number\", \"minimum\": 0, \"maximum\": 10},\n        \"min_hold\": {\"type\": \"number\", \"minimum\": 0, \"maximum\": 30},\n        \"smoothing\": {\"type\": \"number\", \"minimum\": 0, \"maximum\": 10},\n        \"output_width\": {\"type\": \"integer\", \"minimum\": 144, \"maximum\": 4320},\n        \"start\": {\"type\": \"number\", \"minimum\": 0},\n        \"end\": {\"type\": \"number\", \"exclusiveMinimum\": 0},\n        \"subtitles_url\": {\"type\": \"string\", \"format\": \"uri\"},\n        \"screens\": {\"type\": \"string\", \"enum\": [\"crop\", \"fit\"]},\n        \"path\": {\n            \"type\": \"array\",\n            \"minItems\": 1,\n            \"items\": {\n                \"type\": \"object\",\n                \"properties\": {\"time\": {\"type\": \"number\", \"minimum\": 0}, \"x\": {\"type\": \"number\", \"minimum\": 0}},\n                \"required\": [\"time\", \"x\"],\n                \"additionalProperties\": False,\n            },\n        },\n        \"webhook_url\": {\"type\": \"string\", \"format\": \"uri\"},\n        \"id\": {\"type\": \"string\"},\n    },\n    \"required\": [\"video_url\"],\n    \"additionalProperties\": False,\n}"
+ },
+ {
+  "path": "/v1/video/screens",
+  "method": "POST",
+  "file": "routes/v1/video/screens.py",
+  "schema": {
+   "type": "object",
+   "properties": {
+    "media_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "every": {
+     "type": "number",
+     "minimum": 0.5,
+     "maximum": 60
+    },
+    "start": {
+     "type": "number",
+     "minimum": 0
+    },
+    "end": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "webhook_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "media_url"
+   ],
+   "additionalProperties": false
+  }
  },
  {
   "path": "/v1/video/split",

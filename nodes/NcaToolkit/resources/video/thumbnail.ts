@@ -1,5 +1,5 @@
 import type { INodeProperties } from 'n8n-workflow';
-import { moveToOptions, unlessZero } from '../../shared/versions';
+import { moveToOptions } from '../../shared/versions';
 
 const showForThumbnail = {
 	operation: ['thumbnail'],
@@ -16,7 +16,8 @@ const fields: INodeProperties[] = [
 		},
 		default: 0,
 		placeholder: '30',
-		description: 'Timestamp in seconds at which to extract the thumbnail. Default is 0.',
+		description:
+			'Timestamp in seconds at which to extract the thumbnail. Without it (or with 0 here), the toolkit picks the best frame of the video.',
 		typeOptions: {
 			minValue: 0,
 		},
@@ -36,5 +37,4 @@ export const thumbnailDescription: INodeProperties[] = moveToOptions(
 	'videoThumbnailOptions',
 	showForThumbnail,
 	{ second: 'second' },
-	{ second: unlessZero },
 );

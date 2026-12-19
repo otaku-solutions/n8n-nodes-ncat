@@ -77,11 +77,12 @@ export function moveToOptions(
 	show: Show,
 	keys: Record<string, string>,
 	convert: Record<string, (value: unknown) => unknown> = {},
+	extra: INodeProperties[] = [],
 ): INodeProperties[] {
 	const moved = properties.filter((property) => names.includes(property.name));
 	return [
 		...properties.map((property) => (names.includes(property.name) ? legacy(property) : property)),
-		optionsCollection(collection, show, moved, keys, convert),
+		optionsCollection(collection, show, [...moved, ...extra], keys, convert),
 	];
 }
 
