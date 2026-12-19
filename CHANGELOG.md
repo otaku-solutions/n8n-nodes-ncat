@@ -2,6 +2,23 @@
 
 All notable changes to this package are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] - 2026-12-19
+
+The node follows the fork at `b39a767`. All new fields are optional and send nothing unless set, so existing workflows send the same requests.
+
+### Added
+
+- Video › Find Slides (`/v1/video/screens`): whether each few seconds of a video show a camera shot, a slide or a crowded slide.
+- Storage › Get Signed Links (`/v1/storage/sign/many`): links for up to 100 files in one request.
+- Words to Spell Right on Transcribe, Caption Video and Generate ASS Subtitles: names and terms the speech model should spell your way. (Caption Video has it in node version 1.2.)
+- Reframe Video options: Start, End, Captions URL (burn ASS captions in the same encode) and Slides and Shared Screens (crop, or show a slide whole).
+- Media › Download options the node missed: Audio Codec, All Thumbnails, Thumbnail Formats, Convert Thumbnails, Embed Thumbnail in Audio, Upload Subtitles to Storage.
+- Add Motion Graphics pieces made with fields: Look, Sound URL, X and Y (JSON mode already had them).
+
+### Changed
+
+- Extract Thumbnail: without 'Second' the toolkit now picks the best frame of the video. In node version 1.2 a 'Second' of 0 you add is sent, so it gets the first frame.
+
 ## [0.2.2] - 2026-12-08
 
 Changes asked for by n8n's community node review. Workflows made with earlier versions keep working: their nodes stay on version 1 or 1.1, with the same parameters and requests.

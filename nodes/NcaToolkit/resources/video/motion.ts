@@ -88,7 +88,8 @@ function pieceOf(entry: IDataObject): IDataObject {
 				.map((line) => line.trim())
 				.filter(Boolean);
 		if (key === 'images') value = commaList(raw);
-		if (key === 'duration' && !raw) continue;
+		// 0 means "not set" for these: the toolkit picks the length or the place.
+		if ((key === 'duration' || key === 'x' || key === 'y') && !raw) continue;
 		if (key === 'sound') {
 			if (raw === 'none') piece.sound = null;
 			else if (raw) piece.sound = raw;
@@ -252,6 +253,19 @@ export const motionDescription: INodeProperties[] = [
 							'Where the piece is drawn. Behind needs the speaker mask, which is made when none is given.',
 					},
 					{
+						displayName: 'Look',
+						name: 'look',
+						type: 'options',
+						options: [
+							{ name: 'Default', value: '' },
+							{ name: 'Glass', value: 'glass' },
+							{ name: 'Masthead', value: 'masthead' },
+						],
+						default: '',
+						description:
+							"Another look for the piece, such as heavy chrome letters ('Glass') on big text",
+					},
+					{
 						displayName: 'Shape',
 						name: 'shape',
 						type: 'options',
@@ -278,6 +292,14 @@ export const motionDescription: INodeProperties[] = [
 						],
 						default: '',
 						description: 'Sound the piece plays as it comes in',
+					},
+					{
+						displayName: 'Sound URL',
+						name: 'sound_url',
+						type: 'string',
+						default: '',
+						placeholder: 'e.g. https://example.com/whoosh.mp3',
+						description: "Link to your own sound to play instead, even when 'Piece Sounds' is off",
 					},
 					{
 						displayName: 'Start',
@@ -330,6 +352,24 @@ export const motionDescription: INodeProperties[] = [
 						],
 						default: 'lower_third',
 						description: 'What the piece is',
+					},
+					{
+						displayName: 'X (%)',
+						name: 'x',
+						type: 'number',
+						typeOptions: { minValue: 0, maxValue: 100 },
+						default: 0,
+						description:
+							'Where a doodle goes across the frame, in percent of its width. 0 lets the toolkit place it.',
+					},
+					{
+						displayName: 'Y (%)',
+						name: 'y',
+						type: 'number',
+						typeOptions: { minValue: 0, maxValue: 100 },
+						default: 0,
+						description:
+							'Where a doodle or big text goes down the frame, in percent of its height. 0 lets the toolkit place it.',
 					},
 				],
 			},

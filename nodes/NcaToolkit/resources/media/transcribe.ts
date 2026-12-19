@@ -1,5 +1,7 @@
 import type { INodeProperties } from 'n8n-workflow';
 import { bodyOf } from '../../shared/body';
+import { spellingWordsField } from '../../shared/descriptions';
+import { commaList } from '../../shared/send';
 import { moveIntoCollection } from '../../shared/versions';
 
 const showForTranscribe = {
@@ -117,6 +119,7 @@ const fields: INodeProperties[] = [
 				default: false,
 				description: 'Whether to include timestamps for individual words',
 			},
+			{ ...spellingWordsField },
 			{
 				displayName: 'Words Per Line',
 				name: 'max_words_per_line',
@@ -141,9 +144,12 @@ const fields: INodeProperties[] = [
 							max_words_per_line?: number;
 							language?: string;
 							responseType?: string;
+							words?: string;
 						};
 						// Version 1.2 keeps Language and Response Type here; earlier versions send them from the top-level fields.
 						if (outputOptions.language) bodyOf(requestOptions).language = outputOptions.language;
+						const words = commaList(outputOptions.words);
+						if (words.length) bodyOf(requestOptions).words = words;
 						if (outputOptions.responseType) {
 							bodyOf(requestOptions).response_type = outputOptions.responseType;
 						}

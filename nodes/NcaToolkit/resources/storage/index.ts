@@ -144,6 +144,13 @@ const fields: INodeProperties[] = [
 				routing: { request: { method: 'POST', url: '/v1/storage/sign' } },
 			},
 			{
+				name: 'Get Signed Links',
+				value: 'signMany',
+				action: 'Get signed links',
+				description: 'Time-limited links for up to 100 files in one request',
+				routing: { request: { method: 'POST', url: '/v1/storage/sign/many' } },
+			},
+			{
 				name: 'Sign Upload Parts',
 				value: 'uploadSign',
 				action: 'Sign upload parts',
@@ -175,7 +182,7 @@ const fields: INodeProperties[] = [
 		displayName: 'Method',
 		name: 'signMethod',
 		type: 'options',
-		displayOptions: op('sign'),
+		displayOptions: { show: { resource: ['storage'], operation: ['sign', 'signMany'] } },
 		options: [
 			{ name: 'GET (Download)', value: 'GET' },
 			{ name: 'PUT (Upload)', value: 'PUT' },
@@ -187,7 +194,9 @@ const fields: INodeProperties[] = [
 		displayName: 'Options',
 		name: 'signOptions',
 		type: 'collection',
-		displayOptions: { show: { resource: ['storage'], operation: ['sign', 'uploadSign'] } },
+		displayOptions: {
+			show: { resource: ['storage'], operation: ['sign', 'signMany', 'uploadSign'] },
+		},
 		default: {},
 		placeholder: 'Add Option',
 		options: [
@@ -315,11 +324,11 @@ const fields: INodeProperties[] = [
 		name: 'keys',
 		type: 'string',
 		required: true,
-		displayOptions: op('delete'),
+		displayOptions: { show: { resource: ['storage'], operation: ['delete', 'signMany'] } },
 		default: '',
 		placeholder: 'e.g. uploads/a.mp4, uploads/b.mp4',
 		description:
-			'Comma-separated keys of the files to delete, up to 1,000. A key already gone counts as deleted.',
+			'Comma-separated keys of the files. Delete takes up to 1,000 (a key already gone counts as deleted); Get Signed Links takes up to 100.',
 		routing: {
 			send: {
 				type: 'body',
