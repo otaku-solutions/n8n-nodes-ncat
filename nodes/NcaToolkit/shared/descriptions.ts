@@ -62,3 +62,14 @@ export const audioUrlField: INodeProperties = {
 	placeholder: 'e.g. https://example.com/audio.mp3',
 	description: 'URL of the audio file to process',
 };
+
+/** Names and terms the speech model should spell this way (fork: `words`, up to 50). */
+export const spellingWordsField: INodeProperties = {
+	displayName: 'Words to Spell Right',
+	name: 'words',
+	type: 'string',
+	default: '',
+	placeholder: 'e.g. Claude Code, Remotion',
+	description:
+		'Comma-separated names or terms, up to 50, that the recording uses and that should come out spelled this way. Used when the speech is transcribed.',
+};

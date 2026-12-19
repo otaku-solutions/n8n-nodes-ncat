@@ -1,5 +1,7 @@
 import type { INodeProperties } from 'n8n-workflow';
 import { captionStyleProperties } from '../../shared/captionStyle';
+import { spellingWordsField } from '../../shared/descriptions';
+import { commaList } from '../../shared/send';
 import { moveToOptions } from '../../shared/versions';
 
 const showForCaption = {
@@ -47,9 +49,14 @@ const fields: INodeProperties[] = [
 ];
 
 export const captionDescription: INodeProperties[] = [
-	...moveToOptions(fields, ['captions', 'language'], 'captionOptions', showForCaption, {
-		captions: 'captions',
-		language: 'language',
-	}),
+	...moveToOptions(
+		fields,
+		['captions', 'language'],
+		'captionOptions',
+		showForCaption,
+		{ captions: 'captions', language: 'language', words: 'words' },
+		{ words: commaList },
+		[spellingWordsField],
+	),
 	...captionStyleProperties(showForCaption),
 ];

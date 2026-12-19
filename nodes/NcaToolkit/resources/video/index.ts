@@ -10,6 +10,7 @@ import { motionDescription } from './motion';
 import {
 	backgroundDescription,
 	reframeDescription,
+	screensDescription,
 	syncCheckDescription,
 	thumbnailFramesDescription,
 } from './fork';
@@ -132,6 +133,19 @@ export const videoDescription: INodeProperties[] = [
 				},
 			},
 			{
+				name: 'Find Slides',
+				value: 'screens',
+				action: 'Find slides in a video',
+				description:
+					'Say for every few seconds of a video whether it shows a camera shot, a slide or a crowded slide',
+				routing: {
+					request: {
+						method: 'POST',
+						url: '/v1/video/screens',
+					},
+				},
+			},
+			{
 				name: 'Get Motion Catalog',
 				value: 'motionCatalog',
 				action: 'Get the motion catalog',
@@ -228,5 +242,6 @@ export const videoDescription: INodeProperties[] = [
 	...reframeDescription,
 	...syncCheckDescription,
 	...thumbnailFramesDescription,
+	...screensDescription,
 	...motionDescription,
 ];

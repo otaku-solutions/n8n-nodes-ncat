@@ -1,6 +1,7 @@
 import type { INodeProperties } from 'n8n-workflow';
 import { captionStyleProperties } from '../../shared/captionStyle';
-import { parseJson, sendCollection } from '../../shared/send';
+import { spellingWordsField } from '../../shared/descriptions';
+import { commaList, parseJson, sendCollection } from '../../shared/send';
 
 const show = { resource: ['media'], operation: ['generateAss'] };
 
@@ -47,11 +48,12 @@ export const generateAssDescription: INodeProperties[] = [
 				description:
 					'Your own transcript with word timings, instead of transcribing: [{ "start": 0, "end": 1.2, "words": [{ "word": "Hi", "start": 0, "end": 0.4 }] }]',
 			},
+			spellingWordsField,
 		],
 		routing: {
 			send: {
 				type: 'body',
-				preSend: [sendCollection('assFields', {}, { segments: parseJson })],
+				preSend: [sendCollection('assFields', {}, { segments: parseJson, words: commaList })],
 			},
 		},
 	},

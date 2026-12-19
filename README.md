@@ -130,13 +130,13 @@ You also need a running toolkit. Deploy the [fork](https://github.com/hamchowder
 
 | Resource | Operations |
 |---|---|
-| Video Processing | Add Motion Graphics, Caption Video, Check Lip Sync, Concatenate Videos, Cut Out Speaker, Cut Video, Extract Thumbnail, Get Motion Catalog, Pick Thumbnail Frames, Reframe Video, Replace Background, Split Video, Trim Video |
+| Video Processing | Add Motion Graphics, Caption Video, Check Lip Sync, Concatenate Videos, Cut Out Speaker, Cut Video, Extract Thumbnail, Find Slides, Get Motion Catalog, Pick Thumbnail Frames, Reframe Video, Replace Background, Split Video, Trim Video |
 | Audio Processing | Align, Concatenate, Find Beats |
 | Media Operation | Check Footage, Convert Format, Convert to MP3, Detect Silence, Download, Extract Metadata, Generate ASS Subtitles, Get CLIP Vectors, Transcribe/Translate |
 | Image | Convert to Video, Create Carousel, Create Thumbnail, Get Carousel Catalog, Screenshot Webpage |
 | FFmpeg | Compose |
 | Code | Execute Python |
-| Storage | Abort Upload, Check Exists, Complete Upload, Copy, Create Folder, Delete, Get Info, Get Many, Get Signed Link, Sign Upload Parts, Start Upload |
+| Storage | Abort Upload, Check Exists, Complete Upload, Copy, Create Folder, Delete, Get Info, Get Many, Get Signed Link, Get Signed Links, Sign Upload Parts, Start Upload |
 | S3 | Upload |
 | Google Cloud Storage | Upload |
 | Status | Get Health, Get Job Status, Get All Jobs Status |
@@ -172,6 +172,7 @@ The node can be used as a tool by n8n AI agents. **Simplify** (on by default) ke
 - **Links in, links out.** Every input file is a link the toolkit can download. Results are links in your bucket, ready for the next node's URL field.
 - **Long jobs.** Reframing, motion graphics and transcription of long videos can take minutes. Set **Webhook URL** to an n8n Webhook node's production URL and continue the workflow from there. **Custom Job ID** comes back in the webhook, so you can match the result to the request.
 - **Speaker mask.** **Cut Out Speaker** returns a mask video. Pass it as **Mask URL** to **Replace Background** and **Add Motion Graphics** (behind-the-speaker pieces, outlines, speaker effects) so the toolkit doesn't cut the speaker out again each time.
+- **Talks with slides.** **Find Slides** says which stretches of a recorded talk are slides; set **Slides and Shared Screens** to **Show Whole** on **Reframe Video** so a slide isn't cropped. **Reframe Video** can also take a **Start**/**End** range and a **Captions URL**, doing cut, reframe and captions in one encode.
 - **Thumbnails.** **Pick Thumbnail Frames** finds the best stills; pass one as **Frame URL**, and its `face` box as **Face Box**, to **Image › Create Thumbnail**.
 - **Storage Get Many** returns one item per file and folder, and pages through the bucket when **Return All** is on.
 - **Catalogs.** **Get Carousel Catalog** and **Get Motion Catalog** list what your toolkit can draw: layouts, piece types, designs and sounds.

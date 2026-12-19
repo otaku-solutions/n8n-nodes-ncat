@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-ncat",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "description": "n8n community node for the No-Code Architects Toolkit API: self-hosted video, audio, image and storage processing",
   "license": "MIT",
   "homepage": "https://github.com/hamchowderr/n8n-nodes-ncat",

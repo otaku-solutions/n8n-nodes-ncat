@@ -127,6 +127,24 @@ const reframeFields: INodeProperties[] = [
 					'A camera path to use instead of working one out, such as the "path" from an earlier result: a list of {"time": seconds, "x": left edge of the crop in source pixels}',
 			},
 			{
+				displayName: 'Captions URL',
+				name: 'subtitles_url',
+				type: 'string',
+				default: '',
+				placeholder: 'e.g. https://example.com/captions.ass',
+				description:
+					"Link to an ASS captions file to burn in during the same encode. Size it for the output and time it from 'Start'.",
+			},
+			{
+				displayName: 'End',
+				name: 'end',
+				type: 'number',
+				typeOptions: { minValue: 0 },
+				default: 0,
+				description:
+					'Stop at this second of the source. 0 or past the end uses the end of the video.',
+			},
+			{
 				displayName: 'Min Hold',
 				name: 'min_hold',
 				type: 'number',
@@ -144,12 +162,36 @@ const reframeFields: INodeProperties[] = [
 					"Width of the result in pixels, 144 to 4320. Height follows from 'Aspect Ratio'.",
 			},
 			{
+				displayName: 'Slides and Shared Screens',
+				name: 'screens',
+				type: 'options',
+				options: [
+					{ name: 'Crop', value: 'crop', description: 'Crop them like any other shot' },
+					{
+						name: 'Show Whole',
+						value: 'fit',
+						description: 'Show a clip that is mostly a slide whole, over a blurred copy of itself',
+					},
+				],
+				default: 'crop',
+				description: 'What to do with a clip that is mostly a slide or shared screen',
+			},
+			{
 				displayName: 'Smoothing',
 				name: 'smoothing',
 				type: 'number',
 				typeOptions: { minValue: 0, maxValue: 10 },
 				default: 1.5,
 				description: 'Seconds over which movement within one shot is smoothed, 0 to 10',
+			},
+			{
+				displayName: 'Start',
+				name: 'start',
+				type: 'number',
+				typeOptions: { minValue: 0 },
+				default: 0,
+				description:
+					'Use the source from this second. Only this range is read and the result is that range.',
 			},
 			{
 				displayName: 'Switch After',
@@ -161,7 +203,16 @@ const reframeFields: INodeProperties[] = [
 			},
 		],
 		routing: {
-			send: { type: 'body', preSend: [sendCollection('reframeOptions', {}, { path: parseJson })] },
+			send: {
+				type: 'body',
+				preSend: [
+					sendCollection(
+						'reframeOptions',
+						{},
+						{ path: parseJson, end: (value) => (value ? value : undefined) },
+					),
+				],
+			},
 		},
 	},
 ];
@@ -311,6 +362,63 @@ export const thumbnailFramesDescription: INodeProperties[] = [
 							times: (value) => commaList(value).map(Number),
 						},
 					),
+				],
+			},
+		},
+	},
+];
+
+/** Video › Find Slides: what each frame shows, every few seconds. */
+export const screensDescription: INodeProperties[] = [
+	{
+		displayName: 'Video URL',
+		name: 'mediaUrl',
+		type: 'string',
+		required: true,
+		displayOptions: { show: on('screens') },
+		default: '',
+		placeholder: 'e.g. https://example.com/lesson.mp4',
+		description: 'Link to the video',
+		routing: { send: { type: 'body', property: 'media_url' } },
+	},
+	{
+		displayName: 'Options',
+		name: 'screensOptions',
+		type: 'collection',
+		displayOptions: { show: on('screens') },
+		default: {},
+		placeholder: 'Add Option',
+		options: [
+			{
+				displayName: 'End',
+				name: 'end',
+				type: 'number',
+				typeOptions: { minValue: 0 },
+				default: 0,
+				description: 'Stop at this second. 0 looks to the end of the video.',
+			},
+			{
+				displayName: 'Every',
+				name: 'every',
+				type: 'number',
+				typeOptions: { minValue: 0.5, maxValue: 60 },
+				default: 2,
+				description: 'Seconds between the frames looked at, 0.5 to 60',
+			},
+			{
+				displayName: 'Start',
+				name: 'start',
+				type: 'number',
+				typeOptions: { minValue: 0 },
+				default: 0,
+				description: 'Look from this second',
+			},
+		],
+		routing: {
+			send: {
+				type: 'body',
+				preSend: [
+					sendCollection('screensOptions', {}, { end: (value) => (value ? value : undefined) }),
 				],
 			},
 		},

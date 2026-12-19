@@ -2,7 +2,7 @@
 
 The node follows **Chowderr's fork** of the No-Code Architects Toolkit, [hamchowderr/no-code-architects-toolkit](https://github.com/hamchowderr/no-code-architects-toolkit) (GPL-2.0), not Stephen Pope's upstream. The fork is a superset: every upstream endpoint is still there, some take new fields, and about 30 endpoints are new.
 
-Checked against fork `main` at `355eb88` (2026-12-03). Upstream `stephengpope/no-code-architects-toolkit` `main` is at `d9bb567` (2025-11-11, build 219); the fork is 49 commits ahead and 0 behind.
+Checked against fork `main` at `b39a767` (2026-12-19; first written at `355eb88`, 2026-12-03). Upstream `stephengpope/no-code-architects-toolkit` `main` is at `d9bb567` (2025-11-11, build 219); the fork is 49 commits ahead and 0 behind.
 
 Sources, in order:
 
@@ -90,6 +90,7 @@ Source "fork" means the endpoint exists only in the fork. Coverage names the nod
 | POST | `/v1/s3/upload` | upstream | `routes/v1/s3/upload.py` | S3 › Upload |
 | POST | `/v1/storage/info` | fork | `routes/v1/storage/storage.py` | Storage › Get Info |
 | POST | `/v1/storage/sign` | fork | `routes/v1/storage/storage.py` | Storage › Get Signed Link |
+| POST | `/v1/storage/sign/many` | fork | `routes/v1/storage/storage.py` | Storage › Get Signed Links |
 | POST | `/v1/storage/list` | fork | `routes/v1/storage/storage.py` | Storage › Get Many |
 | POST | `/v1/storage/exists` | fork | `routes/v1/storage/storage.py` | Storage › Check Exists |
 | POST | `/v1/storage/copy` | fork | `routes/v1/storage/storage.py` | Storage › Copy |
@@ -115,6 +116,7 @@ Source "fork" means the endpoint exists only in the fork. Coverage names the nod
 | POST | `/v1/video/split` | upstream | `routes/v1/video/split.py` | Video › Split |
 | POST | `/v1/video/sync/check` | fork | `routes/v1/video/sync_check.py` | Video › Check Lip Sync |
 | POST | `/v1/video/thumbnail` | upstream | `routes/v1/video/thumbnail.py` | Video › Thumbnail |
+| POST | `/v1/video/screens` | fork | `routes/v1/video/screens.py` | Video › Find Slides |
 | POST | `/v1/video/thumbnail/frames` | fork | `routes/v1/video/thumbnail_frames.py` | Video › Pick Thumbnail Frames |
 | POST | `/v1/video/trim` | upstream | `routes/v1/video/trim.py` | Video › Trim |
 Fork changes to endpoints the node already covers (ncat-8xb):
