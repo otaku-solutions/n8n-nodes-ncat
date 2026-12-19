@@ -3,7 +3,7 @@
   "version": "0.2.2",
   "description": "n8n community node for the No-Code Architects Toolkit API: self-hosted video, audio, image and storage processing",
   "license": "MIT",
-  "homepage": "https://github.com/hamchowderr/n8n-nodes-ncat",
+  "homepage": "https://github.com/otaku-solutions/n8n-nodes-ncat",
   "keywords": [
     "n8n-community-node-package",
     "n8n",
@@ -18,7 +18,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hamchowderr/n8n-nodes-ncat.git"
+    "url": "git+https://github.com/otaku-solutions/n8n-nodes-ncat.git"
   },
   "publishConfig": {
     "access": "public"

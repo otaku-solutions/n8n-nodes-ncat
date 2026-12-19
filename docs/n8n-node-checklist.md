@@ -1,6 +1,6 @@
 # n8n community node checklist
 
-The full list of what n8n asks of a community node that is meant to be verified (listed in the nodes panel on every n8n, including Cloud). Built on 2026-12-02 from n8n's current docs and the current linter, both copied into `docs/n8n/`. Copied 2026-12-05 from `hamchowderr/n8n-nodes-fluentcommunity`; every node package of Chowderr's is checked against this list before a pull request is merged and again before submission.
+The full list of what n8n asks of a community node that is meant to be verified (listed in the nodes panel on every n8n, including Cloud). Built on 2026-12-02 from n8n's current docs and the current linter, both copied into `docs/n8n/`. Copied 2026-12-05 from `otaku-solutions/n8n-nodes-fluentcommunity`; every node package of Chowderr's is checked against this list before a pull request is merged and again before submission.
 
 How to use it:
 
@@ -172,4 +172,4 @@ Versions this list was checked against: `@n8n/node-cli` 1.4.1, `@n8n/eslint-plug
 
 ---
 
-The checklist is shared by every WPManageNinja node package; the copy in `hamchowderr/n8n-nodes-fluentcrm` also lists what changed in n8n's docs and tools since October 2026. A change to a requirement goes into both copies.
+The checklist is shared by every WPManageNinja node package; the copy in `otaku-solutions/n8n-nodes-fluentcrm` also lists what changed in n8n's docs and tools since October 2026. A change to a requirement goes into both copies.

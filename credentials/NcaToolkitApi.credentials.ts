@@ -13,7 +13,7 @@ export class NcaToolkitApi implements ICredentialType {
 
 	icon: Icon = { light: 'file:../icons/nca-toolkit.svg', dark: 'file:../icons/nca-toolkit.dark.svg' };
 
-	documentationUrl = 'https://github.com/hamchowderr/n8n-nodes-ncat#credentials';
+	documentationUrl = 'https://github.com/otaku-solutions/n8n-nodes-ncat#credentials';
 
 	properties: INodeProperties[] = [
 		{

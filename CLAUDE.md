@@ -4,11 +4,11 @@
 
 ## What this is
 
-- n8n community node for the No-Code Architects Toolkit API (self-hosted video, audio, image and storage processing). It follows **Chowderr's fork**, https://github.com/hamchowderr/no-code-architects-toolkit, not the upstream toolkit. Package `n8n-nodes-ncat`, repo `hamchowderr/n8n-nodes-ncat` (default branch `master`), MIT.
+- n8n community node for the No-Code Architects Toolkit API (self-hosted video, audio, image and storage processing). It follows **Chowderr's fork**, https://github.com/hamchowderr/no-code-architects-toolkit, not the upstream toolkit. Package `n8n-nodes-ncat`, repo `otaku-solutions/n8n-nodes-ncat` (default branch `master`), MIT.
 - 0.1.8 is on npm and in use: see `.claude/rules/compatibility.md`.
 - Target: verified community node, installable on n8n Cloud.
 - Shape: one action node (`nodes/NcaToolkit`, declarative), one credential (`credentials/NcaToolkitApi.credentials.ts`, API key + base URL). No trigger: the toolkit calls a `webhook_url` the user gives it, which n8n's own Webhook node receives.
-- Same toolchain and standards as the WPManageNinja nodes (template: `hamchowderr/n8n-nodes-fluentcrm`).
+- Same toolchain and standards as the WPManageNinja nodes (template: `otaku-solutions/n8n-nodes-fluentcrm`).
 
 ## Read first
 
