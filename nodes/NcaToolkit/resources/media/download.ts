@@ -13,6 +13,21 @@ export const downloadDescription: INodeProperties[] = [
 		placeholder: 'Add Option',
 		options: [
 			{
+				displayName: 'All Thumbnails',
+				name: 'thumbnails_download_all',
+				type: 'boolean',
+				default: false,
+				description: 'Whether to download every thumbnail the source has, not only the main one',
+			},
+			{
+				displayName: 'Audio Codec',
+				name: 'audio_codec',
+				type: 'string',
+				default: '',
+				placeholder: 'e.g. mp4a.40.2',
+				description: 'Audio codec to prefer when picking the format',
+			},
+			{
 				displayName: 'Audio Format',
 				name: 'audio_format',
 				type: 'string',
@@ -28,6 +43,14 @@ export const downloadDescription: INodeProperties[] = [
 				placeholder: 'e.g. 192K',
 			},
 			{
+				displayName: 'Convert Thumbnails',
+				name: 'thumbnails_convert',
+				type: 'boolean',
+				default: false,
+				description:
+					"Whether to convert the thumbnails to the first of 'Thumbnail Formats' (JPG when that is empty)",
+			},
+			{
 				displayName: 'Cookie',
 				name: 'cookie',
 				type: 'string',
@@ -35,6 +58,14 @@ export const downloadDescription: INodeProperties[] = [
 				default: '',
 				description:
 					'Cookies of a signed-in account in Netscape format, or a link to such a file. YouTube, Vimeo, Reddit and private Instagram posts need it.',
+			},
+			{
+				displayName: 'Embed Thumbnail in Audio',
+				name: 'thumbnails_embed_in_audio',
+				type: 'boolean',
+				default: false,
+				description:
+					"Whether to put the thumbnail into the audio file as cover art when 'Extract Audio' is on",
 			},
 			{
 				displayName: 'Extract Audio',
@@ -124,6 +155,22 @@ export const downloadDescription: INodeProperties[] = [
 				description: "Whether to also download the video's thumbnail",
 			},
 			{
+				displayName: 'Thumbnail Formats',
+				name: 'thumbnails_formats',
+				type: 'string',
+				default: '',
+				placeholder: 'e.g. jpg',
+				description: "Comma-separated image formats. The first is used by 'Convert Thumbnails'.",
+			},
+			{
+				displayName: 'Upload Subtitles to Storage',
+				name: 'subtitles_cloud_upload',
+				type: 'boolean',
+				default: true,
+				description:
+					"Whether to upload the subtitles to the toolkit's storage and return those links. Off returns the source's links.",
+			},
+			{
 				displayName: 'Upload to Storage',
 				name: 'cloud_upload',
 				type: 'boolean',
@@ -150,10 +197,16 @@ export const downloadDescription: INodeProperties[] = [
 							format_id: 'format.format_id',
 							resolution: 'format.resolution',
 							video_codec: 'format.video_codec',
+							audio_codec: 'format.audio_codec',
 							audio_extract: 'audio.extract',
 							audio_format: 'audio.format',
 							audio_quality: 'audio.quality',
 							thumbnails_download: 'thumbnails.download',
+							thumbnails_download_all: 'thumbnails.download_all',
+							thumbnails_formats: 'thumbnails.formats',
+							thumbnails_convert: 'thumbnails.convert',
+							thumbnails_embed_in_audio: 'thumbnails.embed_in_audio',
+							subtitles_cloud_upload: 'subtitles.cloud_upload',
 							subtitles_format: 'subtitles.format',
 							subtitles_languages: 'subtitles.languages',
 							max_filesize: 'download.max_filesize',
@@ -162,6 +215,7 @@ export const downloadDescription: INodeProperties[] = [
 						},
 						{
 							subtitles_languages: commaList,
+							thumbnails_formats: commaList,
 							max_filesize: (value) => (value ? value : undefined),
 							retries: (value) => (value ? value : undefined),
 						},
